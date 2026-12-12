@@ -44,3 +44,81 @@ img {
 a {
     color: var(--color-primary);
 }
+
+/* ===== 4. HEADER AND NAVIGATION ===== */
+.site-header {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.nav-list a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background-color 0.2s;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+    background-color: var(--color-primary-dark);
+}
+
+.profile p {
+    margin: 0;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.profile a {
+    color: #ffffff;
+}
+
+/* Desktop: one row, nav and profile pushed to the right */
+@media (min-width: 1024px) {
+    .header-inner {
+        flex-wrap: nowrap;
+    }
+
+    .main-nav {
+        margin-left: auto;
+    }
+}
