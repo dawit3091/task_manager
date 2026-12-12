@@ -54,115 +54,119 @@
             </dl>
         </section>
 
-                <section  id="new-task" class="panel" >
+                        <section id="new-task" class="panel">
             <h2>Create a New Task</h2>
 
             <form action="#" method="post">
 
-                <fieldset>
+                <fieldset class="form-group">
                     <legend>Task Details</legend>
 
-                    <p>
-                        <label for="task-title">Task Title</label><br>
+                    <p class="field">
+                        <label for="task-title">Task Title</label>
                         <input type="text" id="task-title" name="task_title" required>
                     </p>
 
-                    <p>
-                        <label for="task-description">Description</label><br>
+                    <p class="field">
+                        <label for="task-description">Description</label>
                         <textarea id="task-description" name="task_description" rows="4" cols="40"></textarea>
                     </p>
 
-                    <p>
-                        <label for="task-due-date">Due Date</label><br>
+                    <p class="field">
+                        <label for="task-due-date">Due Date</label>
                         <input type="date" id="task-due-date" name="task_due_date">
                     </p>
                 </fieldset>
 
-                <fieldset>
+                <fieldset class="form-group">
                     <legend>Task Classification</legend>
 
-                    <p>
-                        <label for="task-priority">Priority</label><br>
-                        <select id="task-priority" name="task_priority">
-                            <option value="low">Low</option>
-                            <option value="medium">Medium</option>
-                            <option value="high">High</option>
-                        </select>
-                    </p>
+                    <div class="field-row">
+                        <p class="field">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority" name="task_priority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </p>
 
-                    <p>
-                        <label for="task-category">Category</label><br>
-                        <select id="task-category" name="task_category">
-                            <option value="personal">Personal</option>
-                            <option value="education">Education</option>
-                            <option value="work">Work</option>
-                            <option value="health">Health</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </p>
+                        <p class="field">
+                            <label for="task-category">Category</label>
+                            <select id="task-category" name="task_category">
+                                <option value="personal">Personal</option>
+                                <option value="education">Education</option>
+                                <option value="work">Work</option>
+                                <option value="health">Health</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </p>
 
-                    <p>
-                        <label for="task-status">Status</label><br>
-                        <select id="task-status" name="task_status">
-                            <option value="pending">Pending</option>
-                            <option value="in-progress">In Progress</option>
-                            <option value="completed">Completed</option>
-                        </select>
-                    </p>
+                        <p class="field">
+                            <label for="task-status">Status</label>
+                            <select id="task-status" name="task_status">
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </p>
+                    </div>
                 </fieldset>
 
-                <fieldset>
+                <fieldset class="form-group">
                     <legend>Notifications</legend>
 
-                    <p>
+                    <p class="field checkbox-field">
                         <input type="checkbox" id="task-reminder" name="task_reminder" value="yes">
                         <label for="task-reminder">Remind me about this task</label>
                     </p>
                 </fieldset>
 
-                <button type="submit">Submit Task</button>
+                <button type="submit" class="btn btn-primary">Submit Task</button>
 
             </form>
         </section>
-
              <div class="task-column">
-                <section id="search-filter" class="panel">
-            <h2>Search and Filter Tasks</h2>
+                            <section id="search-filter" class="panel">
+                <h2>Search and Filter Tasks</h2>
 
-            <form action="#" method="get">
-                <fieldset>
-                    <legend>Find Tasks</legend>
+                <form class="search-form" action="#" method="get">
+                    <fieldset class="form-group">
+                        <legend>Find Tasks</legend>
 
-                    <p>
-                        <label for="search-task">Task name:</label>
-                        <input type="search" id="search-task" name="search_task" placeholder="Search tasks">
-                    </p>
+                        <div class="search-controls">
+                            <p class="field">
+                                <label for="search-task">Task name:</label>
+                                <input type="search" id="search-task" name="search_task" placeholder="Search tasks">
+                            </p>
 
-                    <p>
-                        <label for="filter-category">Category:</label>
-                        <select id="filter-category" name="filter_category">
-                            <option value="">All</option>
-                            <option value="personal">Personal</option>
-                            <option value="education">Education</option>
-                            <option value="work">Work</option>
-                            <option value="health">Health</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </p>
+                            <p class="field">
+                                <label for="filter-category">Category:</label>
+                                <select id="filter-category" name="filter_category">
+                                    <option value="">All</option>
+                                    <option value="personal">Personal</option>
+                                    <option value="education">Education</option>
+                                    <option value="work">Work</option>
+                                    <option value="health">Health</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </p>
 
-                    <p>
-                        <label for="filter-status">Status:</label>
-                        <select id="filter-status" name="filter_status">
-                            <option value="">All</option>
-                            <option value="pending">Pending</option>
-                            <option value="in-progress">In Progress</option>
-                            <option value="completed">Completed</option>
-                        </select>
-                    </p>
+                            <p class="field">
+                                <label for="filter-status">Status:</label>
+                                <select id="filter-status" name="filter_status">
+                                    <option value="">All</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </p>
 
-                    <button type="submit">Search</button>
-                </fieldset>
-            </form>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
         </section>
 
 
