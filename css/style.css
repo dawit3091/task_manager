@@ -9,7 +9,8 @@
 :root {
     --color-primary: #4f46e5;
     --color-primary-dark: #4338ca;
-    --color-bg: #f3f4f6;
+    --color-accent: #7c3aed;
+    --color-bg: #eef0fb;
     --color-surface: #ffffff;
     --color-text: #1f2937;
     --color-muted: #6b7280;
@@ -23,7 +24,7 @@
     --space-lg: 1.5rem;
 
     --radius: 8px;
-    --shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    --shadow: 0 2px 6px rgba(79, 70, 229, 0.12);
 }
 
 /* ===== 3. BASE STYLES ===== */
@@ -47,8 +48,8 @@ a {
 
 /* ===== 4. HEADER AND NAVIGATION ===== */
 .site-header {
-    background-color: var(--color-primary);
     color: #ffffff;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
 }
 
 .header-inner {
@@ -99,7 +100,7 @@ a {
 
 .nav-list a:hover,
 .nav-list a:focus {
-    background-color: var(--color-primary-dark);
+    background-color: rgba(255, 255, 255, 0.2);
 }
 
 .profile p {
@@ -110,6 +111,11 @@ a {
 
 .profile a {
     color: #ffffff;
+}
+
+.profile a:hover {
+    color: #ffffff;
+    text-decoration: none;
 }
 
 /* Desktop: one row, nav and profile pushed to the right */
@@ -123,8 +129,7 @@ a {
     }
 }
 
-
-
+/* ===== 5. PAGE LAYOUT ===== */
 main {
     max-width: 1200px;
     margin: 0 auto;
@@ -134,14 +139,15 @@ main {
 }
 
 .panel {
-    background-color: var(--color-surface);
     padding: var(--space-lg);
+    background-color: var(--color-surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
 
 .panel h2 {
     margin-top: 0;
+    color: var(--color-primary-dark);
 }
 
 .tasks-column {
@@ -171,20 +177,22 @@ main {
 }
 
 .stat-card {
-    background-color: #f9fafb;
     padding: var(--space-md);
-    border: 1px solid var(--color-border);
-    border-top: 4px solid var(--color-primary);
+    background-color: #eef2ff;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
 
 .stat-card:nth-child(2) {
-    border-top-color: var(--color-success);
+    background-color: #ecfdf5;
+}
+
+.stat-card:nth-child(3) {
+    background-color: #fffbeb;
 }
 
 .stat-card:nth-child(4) {
-    border-top-color: var(--color-danger);
+    background-color: #fef2f2;
 }
 
 .stat-card dt {
@@ -196,7 +204,19 @@ main {
     margin: 0;
     font-size: 2.5rem;
     font-weight: bold;
-    color: var(--color-text);
+    color: var(--color-primary);
+}
+
+.stat-card:nth-child(2) dd {
+    color: var(--color-success);
+}
+
+.stat-card:nth-child(3) dd {
+    color: #d97706;
+}
+
+.stat-card:nth-child(4) dd {
+    color: var(--color-danger);
 }
 
 /* Tablet: 2 columns */
@@ -217,7 +237,8 @@ main {
 .form-group {
     margin: 0 0 var(--space-md);
     padding: var(--space-md);
-    border: 1px solid var(--color-border);
+    background-color: #f8f9ff;
+    border: 1px solid #dfe2f7;
     border-radius: var(--radius);
 }
 
@@ -269,9 +290,10 @@ select:focus {
 input[type="checkbox"] {
     width: 1.1rem;
     height: 1.1rem;
+    accent-color: var(--color-primary);
 }
 
-/* Three dropdowns sit side by side only when there is room */
+/* Dropdowns sit side by side only when there is room */
 .field-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -322,8 +344,6 @@ input[type="checkbox"] {
     }
 }
 
-
-
 /* ===== 8. SEARCH AND FILTER ===== */
 .search-form .form-group {
     margin-bottom: 0;
@@ -346,4 +366,254 @@ input[type="checkbox"] {
         flex: 1;
         margin-bottom: 0;
     }
+}
+
+/* ===== 9. TASK LIST ===== */
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-md);
+}
+
+.task-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md);
+    background-color: #ffffff;
+    border: 1px solid #dfe2f7;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.18);
+}
+
+.task-card h3 {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-primary-dark);
+}
+
+.task-card > p {
+    margin: 0 0 var(--space-sm);
+}
+
+.task-meta p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.task-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0 var(--space-md);
+}
+
+.task-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: auto;
+}
+
+.task-actions .btn {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+/* Completed tasks look different */
+.task-card.completed {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through;
+    color: var(--color-muted);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 999px;
+}
+
+.priority-low {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.priority-medium {
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+.priority-high {
+    color: #991b1b;
+    background-color: #fee2e2;
+}
+
+.status-pending {
+    color: #374151;
+    background-color: #e5e7eb;
+}
+
+.status-progress {
+    color: #1e40af;
+    background-color: #dbeafe;
+}
+
+.status-completed {
+    color: #115e59;
+    background-color: #ccfbf1;
+}
+
+/* Edit and Delete buttons */
+.btn-edit {
+    color: var(--color-primary);
+    background-color: #ffffff;
+    border-color: var(--color-primary);
+}
+
+.btn-edit:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+.btn-delete {
+    color: #ffffff;
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.btn-delete:hover {
+    background-color: var(--color-danger-dark);
+    border-color: var(--color-danger-dark);
+}
+
+/* ===== 10. CATEGORIES ===== */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+}
+
+.category-card {
+    padding: var(--space-md);
+    background-color: #f3f4f6;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.18);
+}
+
+.category-card h3 {
+    margin-top: 0;
+}
+
+.category-card p {
+    margin-bottom: 0;
+}
+
+/* Each category gets its own tint and heading color */
+.category-personal {
+    background-color: #f5f3ff;
+}
+
+.category-personal h3 {
+    color: #6d28d9;
+}
+
+.category-education {
+    background-color: #eff6ff;
+}
+
+.category-education h3 {
+    color: #1d4ed8;
+}
+
+.category-work {
+    background-color: #fffbeb;
+}
+
+.category-work h3 {
+    color: #b45309;
+}
+
+.category-health {
+    background-color: #ecfdf5;
+}
+
+.category-health h3 {
+    color: #15803d;
+}
+
+.category-other {
+    background-color: #f3f4f6;
+}
+
+.category-other h3 {
+    color: #4b5563;
+}
+
+/* ===== 11. FOOTER ===== */
+.site-footer {
+    margin-top: var(--space-lg);
+    padding: var(--space-lg) var(--space-md);
+    color: #f9fafb;
+    background-color: #1e1b4b;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: #c7d2fe;
+    transition: color 0.2s;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .footer-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+}
+
+/* ===== 12. POLISH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
 }

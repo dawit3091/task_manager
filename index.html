@@ -173,115 +173,178 @@
         <section id="my-tasks" class="panel">
             <h2>My Tasks</h2>
 
-            <article>
-                <h3>Finish HTML assignment</h3>
-                <p>Complete the TaskFlow structure .</p>
-                <p>Due date: December 11, 2026</p>
-                <p>Priority: High</p>
-                <p>Category: Education</p>
-                <p>Status: In Progress</p>
-                <input type="checkbox" id="task1" name="task1">
-                <label for="task1">Completed</label>
-                <br>
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
+                <div class="task-grid">
 
-            <article>
-                <h3>Submit computer architecture project</h3>
-                <p>Write up the processor design results for the computer architecture course.</p>
-                <p>Due date: December 5, 2026</p>
-                <p>Priority: High</p>
-                <p>Category: Education</p>
-                <p>Status: Pending</p>
-                <input type="checkbox" id="task2" name="task2">
-                <label for="task2">Completed</label>
-                <br>
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
+                    <article class="task-card">
+                        <h3>Finish HTML assignment</h3>
+                        <p>Complete the TaskFlow structure and push it to GitHub.</p>
 
-            <article>
-                <h3>go to class</h3>
-                <p>Attend the computer architecture lecture and take notes.</p>
-                <p>Due date: December 14, 2026</p>
-                <p>Priority: Medium</p>
-                <p>Category: Education</p>
-                <p>Status: Pending</p>
-                <input type="checkbox" id="task3" name="task3">
-                <label for="task3">Completed</label>
-                <br>
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
+                        <div class="task-meta">
+                            <p>Due date: December 11, 2026</p>
+                            <p>Priority: <span class="badge priority-high">High</span></p>
+                            <p>Category: Education</p>
+                            <p>Status: <span class="badge status-progress">In Progress</span></p>
+                        </div>
 
-            <article>
-                <h3>drink a coffee</h3>
-                <p>drink my coffee before classes.</p>
-                <p>Due date:beffore class</p>
-                <p>Priority: Low</p>
-                <p>Category: Health</p>
-                <p>Status: Completed</p>
-                <input type="checkbox" id="task4" name="task4" checked>
-                <label for="task4">Completed</label>
-                <br>
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
+                        <div class="task-check">
+                            <input type="checkbox" id="task1" name="task1">
+                            <label for="task1">Completed</label>
+                        </div>
 
-            <article>
-                <h3>Buy groceries</h3>
-                <p>Get coffee, bread, and vegetables for the week.</p>
-                <p>Due date: December 12, 2026</p>
-                <p>Priority: Medium</p>
-                <p>Category: Personal</p>
-                <p>Status: Pending</p>
-                <input type="checkbox" id="task5" name="task5">
-                <label for="task5">Completed</label>
-                <br>
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
+
+                   
+
+                </div>
+
+            <div class="task-grid">
+
+                    <article class="task-card">
+                        <h3>submit computer architecture project</h3>
+                        <p>Write up the processor design results for the computer architecture course.</p>
+
+                        <div class="task-meta">
+                            <p>Due date: December 5, 2026</p>
+                            <p>Priority: <span class="badge priority-high">High</span></p>
+                            <p>Category: Education</p>
+                            <p>Status: <span class="badge status-progress">In Progress</span></p>
+                        </div>
+
+                        <div class="task-check">
+                            <input type="checkbox" id="task1" name="task1">
+                            <label for="task1">Completed</label>
+                        </div>
+
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
+
+                   
+
+                </div>
+            <div class="task-grid">
+
+                    <article class="task-card">
+                        <h3>go to class</h3>
+                        <p>Attend the computer architecture lecture and take notes.</p>
+
+                        <div class="task-meta">
+                            <p>Due date: December 14, 2026</p>
+                            <p>Priority: <span class="badge priority-high">medium</span></p>
+                            <p>Category: Education</p>
+                            <p>Status: <span class="badge status-progress">pending</span></p>
+                        </div>
+
+                        <div class="task-check">
+                            <input type="checkbox" id="task1" name="task1">
+                            <label for="task1">Completed</label>
+                        </div>
+
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
+
+                   
+
+                </div>
+
+            <div class="task-grid">
+
+                    <article class="task-card">
+                        <h3>drink a coffee</h3>
+                        <p>drink my coffee before classes.</p>
+
+                        <div class="task-meta">
+                            <p>Due date:beffore class</p>
+                            <p>Priority: <span class="badge priority-high">low</span></p>
+                            <p>Category: Education</p>
+                            <p>Status: <span class="badge status-progress">completed</span></p>
+                        </div>
+
+                        <div class="task-check">
+                            <input type="checkbox" id="task1" name="task1">
+                            <label for="task1">Completed</label>
+                        </div>
+
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
+
+                   
+
+                </div>
+
+            <div class="task-grid">
+
+                    <article class="task-card">
+                        <h3>Buy groceries</h3>
+                        <p>Get coffee, bread, and vegetables for the week.</p>
+
+                        <div class="task-meta">
+                            <p>Due date: December 12, 2026</p>
+                            <p>Priority: <span class="badge priority-high">medium</span></p>
+                            <p>Category: Education</p>
+                            <p>Status: <span class="badge status-progress">pending</span></p>
+                        </div>
+
+                        <div class="task-check">
+                            <input type="checkbox" id="task1" name="task1">
+                            <label for="task1">Completed</label>
+                        </div>
+
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
+
+                   
+
+                </div>
         </section>
     </div>
 
 
-        <section id="categories" class="panel full-width">
+                <section id="categories" class="panel full-width">
             <h2>Task Categories</h2>
             <p>Organize your tasks using these categories.</p>
 
-            <ul>
-                <li>
-                    <article>
-                        <h3>Personal</h3>
-                        <p>Daily activities and personal responsibilities, such as shopping or chores.</p>
-                    </article>
-                </li>
-                <li>
-                    <article>
-                        <h3>Education</h3>
-                        <p>Assignments, studying, and academic activities.</p>
-                    </article>
-                </li>
-                <li>
-                    <article>
-                        <h3>Work</h3>
-                        <p>Professional tasks and work-related responsibilities.</p>
-                    </article>
-                </li>
-                <li>
-                    <article>
-                        <h3>Health</h3>
-                        <p>Exercise, fitness, and health-related activities.</p>
-                    </article>
-                </li>
-                <li>
-                    <article>
-                        <h3>Other</h3>
-                        <p>Activities that do not belong to the categories above.</p>
-                    </article>
-                </li>
-            </ul>
+            <div class="category-grid">
+                <article class="category-card category-personal">
+                    <h3>Personal</h3>
+                    <p>Daily activities and personal responsibilities, like shopping or chores.</p>
+                </article>
+
+                <article class="category-card category-education">
+                    <h3>Education</h3>
+                    <p>Assignments, studying, and academic activities.</p>
+                </article>
+
+                <article class="category-card category-work">
+                    <h3>Work</h3>
+                    <p>Professional tasks and work-related responsibilities.</p>
+                </article>
+
+                <article class="category-card category-health">
+                    <h3>Health</h3>
+                    <p>Exercise, fitness, and health-related activities.</p>
+                </article>
+
+                <article class="category-card category-other">
+                    <h3>Other</h3>
+                    <p>Activities that do not belong to the categories above.</p>
+                </article>
+            </div>
         </section>
 
 
@@ -296,13 +359,13 @@
 
 
     </main>
-
-    <footer>
-        <p><strong>TaskFlow</strong> - Personal Task Manager</p>
-        <p>&copy; 2026 TaskFlow. All rights reserved.</p>
-        <p>Developed by Dawit</p>
-        <p>Contact: <a href="mailto:dawita471@gmail.com">dawita471@gmail.com</a></p>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p><strong>TaskFlow</strong> - Personal Task Manager</p>
+            <p>&copy; 2026 TaskFlow. All rights reserved.</p>
+            <p>Developed by Dawit</p>
+            <p>Contact: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+        </div>
     </footer>
-
 </body>
 </html>
