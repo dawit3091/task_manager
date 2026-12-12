@@ -30,26 +30,31 @@
         </div>
     </header>
     <main>
-                <section id="dashboard">
+                <section id="dashboard" class="panel full-width">
             <h2>Dashboard Overview</h2>
             <p>A quick summary of your tasks.</p>
 
-            <dl>
-                <dt>Total Tasks</dt>
-                <dd>15</dd>
-
-                <dt>Completed Tasks</dt>
-                <dd>7</dd>
-
-                <dt>Pending Tasks</dt>
-                <dd>5</dd>
-
-                <dt>Overdue Tasks</dt>
-                <dd>3</dd>
+            <dl class="stats">
+                <div class="stat-card">
+                    <dt>Total Tasks</dt>
+                    <dd>15</dd>
+                </div>
+                <div class="stat-card">
+                    <dt>Completed Tasks</dt>
+                    <dd>7</dd>
+                </div>
+                <div class="stat-card">
+                    <dt>Pending Tasks</dt>
+                    <dd>5</dd>
+                </div>
+                <div class="stat-card">
+                    <dt>Overdue Tasks</dt>
+                    <dd>3</dd>
+                </div>
             </dl>
         </section>
 
-                <section id="new-task">
+                <section  id="new-task" class="panel" >
             <h2>Create a New Task</h2>
 
             <form action="#" method="post">
@@ -120,7 +125,8 @@
             </form>
         </section>
 
-                <section id="search-filter">
+             <div class="task-column">
+                <section id="search-filter" class="panel">
             <h2>Search and Filter Tasks</h2>
 
             <form action="#" method="get">
@@ -160,7 +166,7 @@
         </section>
 
 
-        <section id="my-tasks">
+        <section id="my-tasks" class="panel">
             <h2>My Tasks</h2>
 
             <article>
@@ -233,9 +239,10 @@
                 <button type="button">Delete</button>
             </article>
         </section>
+    </div>
 
 
-        <section id="categories">
+        <section id="categories" class="panel full-width">
             <h2>Task Categories</h2>
             <p>Organize your tasks using these categories.</p>
 
@@ -274,7 +281,7 @@
         </section>
 
 
-                <section id="about">
+                <section id="about" class="panel full-width">
             <h2>About TaskFlow</h2>
             <p>
                 TaskFlow is a personal task manager that helps you create tasks, set priorities,
